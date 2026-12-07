@@ -7,7 +7,6 @@
 {
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -19,7 +18,6 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -102,6 +100,7 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
+    planify
     gh
     ticktick
     kitty
@@ -114,9 +113,10 @@
     oh-my-zsh
     zsh
     guake
-    virtualbox
+    # virtualbox
     iosevka
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    # steam
     glow 
     bat
     fira-code
@@ -195,10 +195,12 @@
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
 
-  system.stateVersion = "26.11"; # Did you read the comment?
+  # system.stateVersion = "26.11"; # Did you read the comment?
 
   # Home Manager config for danil lives in ./home.nix (wired up in flake.nix).
 
-  boot.kernelParams = [ "acpi_backlight=vendor" ];
   programs.nix-ld.enable = true;
+  programs.steam = {
+    enable = true;
+  };
 }

@@ -9,12 +9,13 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, ... }: {
-    # Name must match networking.hostName so `nixos-rebuild switch --flake /etc/nixos` finds it.
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+  outputs = inputs@{ nixpkgs, home-manager, ... }:
+  let
+    mkHost = host: nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
-        ./configuration.nix
+        ./common.nix
+        ./hosts/${host}
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
@@ -24,6 +25,12 @@
           home-manager.users.danil = import ./home.nix;
         }
       ];
+    };
+  in {
+    # Attribute name must match networking.hostName of the host.
+    nixosConfigurations = {
+      pc = mkHost "pc";
+      # laptop = mkHost "laptop";  # uncomment once hosts/laptop exists
     };
   };
 }
