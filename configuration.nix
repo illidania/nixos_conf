@@ -95,6 +95,7 @@
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
 
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -116,6 +117,16 @@
     virtualbox
     iosevka
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    glow 
+    bat
+    fira-code
+    jq
+    python3
+    uv
+    yazi
+    tsx
+    pnpm
+    nodejs
     firefox
     chromium
     dbeaver-bin
@@ -189,4 +200,5 @@
   # Home Manager config for danil lives in ./home.nix (wired up in flake.nix).
 
   boot.kernelParams = [ "acpi_backlight=vendor" ];
+  programs.nix-ld.enable = true;
 }
